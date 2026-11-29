@@ -30,9 +30,9 @@ gh api -X PATCH repos/Tim-van-Oudheusden/website/issues/<n> \
   -f state=closed -f state_reason=completed                              # close
 ```
 
-When `bd` is missing, skip the beads mirror and say so in the hand-off; the
-next session on a device with `bd` runs `bd github sync --pull-only` to catch
-up, since GitHub stays the source of truth (AGENTS.md).
+The beads mirror this session skipped was retired in #988: GitHub issues are
+the only tracker, so there is nothing to catch up on, and agents do not run
+`bd` commands (AGENTS.md).
 
 ## Encoded in
 
