@@ -20,15 +20,21 @@ direction. The coordination rules behind it are in
 | Merge | Merge commit `Merge pull request #<PR> from <owner>/<branch>`, written by the merge queue, Hive's merge sweep or the maintainer | `b96a92b` | `main` only changes through merged PRs |
 | Close | The merge closes the issue through `Fixes #<N>`: GitHub does it when the maintainer or Hive's merge sweep merges, `scripts/merge-queue.sh land` when the merge queue does (a `GITHUB_TOKEN` merge closes nothing) | #968 closed by #970 | GitHub, or the merge queue |
 
-The required rubric check is what guarantees the chain: a PR into `main`
-cannot merge without an issue link. Branch names and commit subjects carry the
-number by convention, which makes them quicker to search but not authoritative.
+The required rubric check is what guarantees the chain for a PR opened from a
+person's account: it cannot merge into `main` without an issue link. Branch
+names and commit subjects carry the number by convention, which makes them
+quicker to search but not authoritative.
 `Refs #<N>` satisfies the rubric without closing the issue. Use it when a PR
 covers only part of the issue.
 
-**Exempt:** PRs opened by bot accounts (`*[bot]`, in practice Dependabot) need
-no issue link. Their task is the dependency update itself, and the branch
-`dependabot/<ecosystem>/<package>` names it.
+**Exempt:** PRs opened by a bot account (an author login ending in `[bot]`)
+need no issue link. That includes:
+
+- **Dependabot.** Its task is the dependency update itself, and the branch
+  `dependabot/<ecosystem>/<package>` names it.
+- **Hive.** Its GitHub App opens its PRs, so the author is
+  `hive-worker-bee[bot]`. Hive's PRs say `Fixes #<N>` by Hive's own convention;
+  the rubric does not check that they do.
 
 ## Following the chain
 
