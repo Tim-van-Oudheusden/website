@@ -10,11 +10,10 @@
 # come from the same checkout. Override both with drop-ins if it lives
 # elsewhere (see docs/deploy.md §1).
 #
-# Rollback:
-#   podman pull ghcr.io/tim-van-oudheusden/website/front-end:<git-sha>
-#   podman pull ghcr.io/tim-van-oudheusden/website/back-end:<git-sha>
-#   # point the pod manifest at <git-sha>, then:
-#   systemctl --user restart podman-kube@website.service
+# Rollback: website-update.sh rolls back a failed update by itself. To pin an
+# older image by hand, follow docs/deploy.md §4 and stop this unit's timer
+# first: while it runs, the next new back-end image installs main's prod.yaml
+# over the pinned one and replays the pod on :latest (#1088).
 
 [Unit]
 Description=Pull latest website images and replay the prod pod when they change
