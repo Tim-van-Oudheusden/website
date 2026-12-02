@@ -97,9 +97,10 @@ queue since it became ready. Drain the queue by hand with
 
 ### The merge queue put `hold` on a PR
 
-The queue merged the PR onto the latest `main` and lint, typecheck, unit tests
-or build failed on the result. Its comment on the PR links the failed run. Most
-often a PR that merged in the meantime conflicts with this one. Rebase on
+The queue merged the PR onto the latest `main` and one of its gates
+(`bun run lint`, `bun run duplication`, `bun run typecheck`, `bun run test` or
+`bun run build`) failed on the result. Its comment on the PR links the failed
+run. Most often a PR that merged in the meantime conflicts with this one. Rebase on
 `main`, fix it, push, then remove the label
 (`gh pr edit <N> --remove-label hold`) to queue the PR again.
 
