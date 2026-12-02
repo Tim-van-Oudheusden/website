@@ -266,6 +266,7 @@ describe("quality-gate lists", () => {
     ["prompts/code-review.md", bulletReader("Gates green:")],
     ["docs/testing.md", (text) => section(text, "## Agent sandbox: what runs where").split("\n\n")[0] ?? ""],
     ["CONTRIBUTING.md", (text) => section(text, "## Quality gates").split("\n\n")[1] ?? ""],
+    ["docs/ai-ops-runbook.md", (text) => section(text, "### The merge queue put `hold` on a PR").split("\n\n")[0] ?? ""],
   ];
 
   test("ci.yml check job has bun run steps to compare against", () => {
