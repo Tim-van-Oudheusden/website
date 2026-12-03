@@ -286,19 +286,20 @@ describe("MarkdownRenderer", () => {
     }
   });
 
-  test("falls back to a slugified id and logs when a heading position is not in the toc set", () => {
+  test("gives a heading outside the toc set an id no toc link targets, and logs", () => {
     const errorSpy = spyOn(console, "error");
 
     try {
-      const html = renderToStaticMarkup(
-        createElement(MarkdownRenderer, {
-          content: "# Top\n\n> ## Quoted Heading\n\nbody",
-          headingLevelOffset: 0,
-        }),
-      );
+      const content = "> ## Setup\n\n## Setup";
+      const html = renderToStaticMarkup(createElement(MarkdownRenderer, { content, headingLevelOffset: 0 }));
+      const renderedIds = renderedHeadingIds(html);
+      const tocIds = extractMarkdownHeadings(content, TOC_MAX_DEPTH).map((heading) => heading.id);
 
-      expect(html).toContain('h1 id="top"');
-      expect(html).toContain('h2 id="quoted-heading"');
+      expect(tocIds).toEqual(["setup"]);
+      expect(renderedIds).toHaveLength(2);
+      expect(new Set(renderedIds).size).toBe(2);
+      // The quoted heading comes first; the TOC's `setup` link must land on the top-level one.
+      expect(renderedIds[1]).toBe("setup");
       expect(errorSpy).toHaveBeenCalled();
     } finally {
       errorSpy.mockRestore();
