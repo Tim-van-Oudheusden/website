@@ -2,7 +2,7 @@
 title: Dailies
 description: A GNOME app that gathers daily guessing games like Wordle, Connections and Worldle in one window, inspired by Cartridges and Bazaar.
 date: 2026-10-16
-updated: 2026-11-20
+updated: 2026-11-30
 tags:
   - Linux
   - GNOME
@@ -40,6 +40,8 @@ Play your daily guessing games in one place. That is the whole idea behind Daili
 
 Dailies lists more than a hundred guessing games, from Wordle to Worldle. Every game is a tile with the game's own icon on a square tinted in its category's colour, its name, its category and how hard it is: Easy, Medium or Hard. A small badge on the corner of the icon shows the glyph of the category, and you can hide it in Preferences. A game without an icon of its own shows the glyph instead. Dailies is not a game itself and doesn't copy any game. Opening a tile takes you to the game's own website, exactly as its publisher made it.
 
+The list keeps growing. Version 0.3.4 added thirteen games: Pips Hints, Movie to Movie, Puckdoku, Disorderly, More/less, Juxtastat, Cutle, Spellcheck, Krillion, Halfsies, Catfishing, Kinda Hard Golf and Daily orbs.
+
 ## Sorted into ten categories
 
 The sidebar sorts the games into ten categories: Words, Numbers & Logic, Movies & TV, Geography, Video Games, Pictures & Colors, Trivia, Music, Sports and Food. To find one game, press `Ctrl` `F` and start typing. The search looks in the section you have open and forgives a typo in longer searches. If you only play in your own language, you can hide the games in other languages.
@@ -65,6 +67,8 @@ Dailies is a native GNOME app, built with GTK 4 and libadwaita. It follows the l
 ## Play right inside Dailies
 
 Games open in a built-in browser that remembers your logins and streaks between sessions. It has back, forward and reload buttons, and the header bar always shows the page title and the website it comes from. If you would rather play in your own browser, the Open games setting has three choices: the built-in browser, your default browser, or a command of your choice. A game's own menu can override that for just that game, and give it a session of its own so its logins stay apart from the others. Music games play their sound inside Dailies too.
+
+If a game page fails to load or its page process ends, the log now names the site and the reason. The README's section on reporting a problem says how to capture it.
 
 ![Absurdle being played in the built-in browser, with back, forward and reload buttons and the page title and website in the header bar](/content-assets/images/dailies/built-in-browser.png)
 
