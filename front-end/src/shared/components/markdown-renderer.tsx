@@ -8,9 +8,9 @@ import remarkGfm from "remark-gfm";
 
 import type { TocHeadingDepth } from "@/shared/lib/markdown-headings";
 import {
+  createHeadingIdResolver,
   extractMarkdownHeadingsWithOffsets,
   normalizeMarkdownHeadingText,
-  slugifyHeadingText,
   TOC_MAX_DEPTH,
 } from "@/shared/lib/markdown-headings";
 import { rehypeYouTubeEmbeds } from "@/shared/lib/youtube-embed";
@@ -191,6 +191,43 @@ function parseObsidianCallout(children: ReactNode): ParsedObsidianCallout | null
 interface HeadingIdLookup {
   byOffset: Map<number, string>;
   byLineColumn: Map<string, string>;
+  /** Every id given out so far: the TOC's, then each heading outside the TOC set. */
+  claimedIds: Set<string>;
+  /** Ids already given to headings outside the TOC set, by source line and column, so a re-render keeps them. */
+  unlistedIdByLineColumn: Map<string, string>;
+  resolveUnlistedId: (headingText: string) => string;
+}
+
+/**
+ * A de-duplicated id for a heading outside the TOC set (one in a block quote or
+ * list item), which never repeats a TOC id: a bare slug would, and the TOC link
+ * would then scroll to this heading instead of its own.
+ */
+function resolveUnlistedHeadingId(
+  headingIds: HeadingIdLookup,
+  headingText: string,
+  position: HastPoint | undefined,
+): string {
+  const positionKey = position === undefined ? undefined : `${position.line}:${position.column}`;
+  const knownId = positionKey === undefined ? undefined : headingIds.unlistedIdByLineColumn.get(positionKey);
+
+  if (knownId !== undefined) {
+    return knownId;
+  }
+
+  let id = headingIds.resolveUnlistedId(headingText);
+
+  while (headingIds.claimedIds.has(id)) {
+    id = headingIds.resolveUnlistedId(headingText);
+  }
+
+  headingIds.claimedIds.add(id);
+
+  if (positionKey !== undefined) {
+    headingIds.unlistedIdByLineColumn.set(positionKey, id);
+  }
+
+  return id;
 }
 
 function resolveHeadingIdFromPosition(
@@ -215,13 +252,13 @@ function resolveHeadingIdFromPosition(
   }
 
   // A lookup miss means this rendered heading was not part of the extracted
-  // set, so the TOC has no link for it; inventing a position-suffixed id
-  // here would silently diverge. Stay deterministic and make it loud.
+  // set, so the TOC has no link for it. Give it an id no TOC link targets,
+  // and make it loud.
   console.error(
     `[markdown-renderer] heading id lookup missed for "${headingText}"; TOC link may be absent.`,
   );
 
-  return slugifyHeadingText(headingText) || "section";
+  return resolveUnlistedHeadingId(headingIds, headingText, position);
 }
 
 /** A markdown heading of `depth` (1-3), rendered `headingLevelOffset` levels lower, with its TOC id. */
@@ -260,6 +297,9 @@ export const MarkdownRenderer = memo(({
     return {
       byOffset: new Map(entries.map((entry) => [entry.startOffset, entry.id])),
       byLineColumn: new Map(entries.map((entry) => [`${entry.startLine}:${entry.startColumn}`, entry.id])),
+      claimedIds: new Set(entries.map((entry) => entry.id)),
+      unlistedIdByLineColumn: new Map(),
+      resolveUnlistedId: createHeadingIdResolver(),
     };
   }, [content]);
 
