@@ -285,3 +285,16 @@ describe(".github/workflows/merge-queue.yml verify job", () => {
     );
   });
 });
+
+describe("CONTRIBUTING.md default-export exemption", () => {
+  test("names every file eslint.config.js lets use a default export, and no other", () => {
+    const bullet = readRootFile("CONTRIBUTING.md")
+      .split("\n")
+      .find((line) => line.startsWith("- Named exports only;")) ?? "";
+    const list = /const defaultExportFiles = \[([^\]]*)\]/.exec(readRootFile("eslint.config.js"))?.[1] ?? "";
+    const files = matchAll(list, /"([^"]+)"/g);
+
+    expect(files).not.toHaveLength(0);
+    expect(sorted(matchAll(bullet, /`([^`]+)`/g))).toEqual(sorted(files));
+  });
+});
