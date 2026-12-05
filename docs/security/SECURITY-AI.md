@@ -117,9 +117,11 @@ Agent changes go through the same gates as human ones, with no shortcuts:
 
 ## Reporting
 
-- **Vulnerabilities or leaked secrets:** do not open a public issue. Contact
-  the maintainer (@Tim-van-Oudheusden) privately on GitHub, and rotate any
-  exposed credential first.
+- **Vulnerabilities or leaked secrets:** do not open a public issue. Use
+  **Report a vulnerability** on the repository's
+  [Security tab](https://github.com/Tim-van-Oudheusden/website/security)
+  (GitHub private vulnerability reporting): only you and the maintainer
+  (@Tim-van-Oudheusden) see the report. Rotate any exposed credential first.
 - **Agent misbehaviour** that isn't a vulnerability (ignored rules, an
   injection attempt that got through, an action outside scope): open a GitHub
   issue. Add a line to `.claude/memory/corrections.tsv` saying where the fix
