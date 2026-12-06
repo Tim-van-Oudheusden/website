@@ -51,6 +51,9 @@ row, about this site and its `/agentic` page, stays a candidate.
 
 - **On a project release:** update that project page's `updated:` date and any version or install
   details in its body, and check its line on the Now page.
+- **When an article about a project ships:** link it from that project page's body, where its topic
+  comes up, in the PR that adds the article or the next one. Project pages list no articles by
+  themselves, so that link is the only way a reader on the page finds the write-up (#1410).
 - **When a release outdates a page:** the nightly compliance run (`scripts/nightly-compliance.sh`)
   compares each project's latest GitHub release with its page's `updated:` date (or `date:` when
   there is none). A release newer than the page fails the run, which opens or comments on the

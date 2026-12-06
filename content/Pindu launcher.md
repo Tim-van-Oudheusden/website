@@ -79,6 +79,8 @@ It is offline and private as well. The library works without a network, and Pind
 
 Pindu launcher is written in Rust with GTK 4 and libadwaita through gtk4-rs, and its layouts are written in Blueprint. Everything that can be decided without GTK, like the importers, the launch plans, playtime, Proton and the art cache, lives in a core crate that is tested with plain `cargo test`. The desktop and fullscreen shells never read files or start processes themselves: they show the same models and pass what you do back to the services, which is why the fullscreen mode could be a second view of the same library instead of a second app.
 
+AI agents open issues and pull requests in the repository too, under rules the repository itself sets. I wrote about how that works, from risk tiers to the merge queue, in [Letting AI agents work in my repository](/articles/letting-ai-agents-work-in-my-repository).
+
 ## Trying it yourself
 
 Pindu launcher is in early development, so releases are numbered 0.x. It runs on Linux, and it is free and open source under GPL-3.0-or-later. It isn't on Flathub yet, so you download it from the [releases page](https://github.com/Tim-van-Oudheusden/pindu-launcher/releases/latest) instead: there is a Flatpak bundle for x86_64 and one for aarch64, which needs the GNOME 51 runtime from Flathub, and native packages for Fedora 45, Debian testing and Ubuntu 26.10. Neither updates itself, so install the next release over the one you have. To try the latest code, install the development bundle that every [CI run](https://github.com/Tim-van-Oudheusden/pindu-launcher/actions/workflows/ci.yml) uploads, or build it from source. The [installation steps](https://github.com/Tim-van-Oudheusden/pindu-launcher#installing) explain each way.
