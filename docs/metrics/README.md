@@ -17,7 +17,7 @@ reviewed like code.
 
 | Metric | Measures | Source | Cadence | Published as |
 | --- | --- | --- | --- | --- |
-| [Quality gates](#quality-gates) | Pass/fail of lint, typecheck, unit tests, build | `scripts/quality-report.sh` via `quality-report.yml` | Push to `main`, weekly (Mon 06:17 UTC), manual | Job summary + `quality-report` artifact |
+| [Quality gates](#quality-gates) | Pass/fail of lint, typecheck, unit tests, duplication, build | `scripts/quality-report.sh` via `quality-report.yml` | Push to `main`, weekly (Mon 06:17 UTC), manual | Job summary + `quality-report` artifact |
 | [Unit-test coverage](#unit-test-coverage) | Function and line coverage per workspace | `scripts/quality-report.sh` via `quality-report.yml` | Same as above | Job summary + `quality-report` artifact |
 | [Coverage floors](#coverage-floors) | Minimum coverage each workspace must keep | `.github/auto-qa-tuning.json`, enforced by `coverage-gate.yml` | Every PR and push to `main` | Check result; proposed floors as `auto-qa-tuning` artifact |
 | [PR acceptance rate](#pr-acceptance-rate) | Merged vs. closed-unmerged PRs per source (Hive, Claude Code in CI, Dependabot, other) | `scripts/pr-metrics.ts` via `pr-metrics.yml` | Weekly (Mon 06:17 UTC), manual | Job summary |
@@ -30,7 +30,7 @@ reviewed like code.
 
 ## Quality gates
 
-Runs `bun run lint`, `typecheck`, `test`, and `build` and reports each as
+Runs `bun run lint`, `typecheck`, `test`, `duplication`, and `build` and reports each as
 pass/fail. Every gate runs even when an earlier one fails, so one report shows
 the full state. The workflow fails if any gate fails.
 
