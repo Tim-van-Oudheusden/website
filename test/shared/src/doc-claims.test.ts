@@ -276,6 +276,13 @@ describe("quality-gate lists", () => {
   test.each(lists)("%s names every bun run step of the check job, and no other", (file, region) => {
     expect(sorted(matchAll(region(readRootFile(file)), /`bun run ([\w:-]+)`/g))).toEqual(gates);
   });
+
+  test("scripts/quality-report.sh runs every bun run step of the check job, and no other", () => {
+    const loop = /^for gate in ([\w: -]+); do$/m.exec(readRootFile("scripts/quality-report.sh"))?.[1] ?? "";
+
+    expect(loop).not.toBe("");
+    expect(sorted(loop.split(" "))).toEqual(gates);
+  });
 });
 
 describe(".github/workflows/merge-queue.yml verify job", () => {

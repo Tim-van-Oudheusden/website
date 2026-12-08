@@ -4,7 +4,7 @@
 # Usage:
 #   scripts/quality-report.sh > quality-report.md
 #
-# Runs every quality gate (lint, typecheck, unit tests, build) and each
+# Runs every quality gate (lint, typecheck, unit tests, duplication, build) and each
 # workspace's unit tests with Bun's built-in coverage, then reports pass/fail
 # per gate and the overall function/line coverage per workspace. Gate and test
 # output goes to stderr so stdout stays a clean report. Every gate runs even
@@ -28,7 +28,7 @@ echo "## Quality gates"
 echo
 echo "| Gate | Result |"
 echo "| ---- | ------ |"
-for gate in lint typecheck test build; do
+for gate in lint typecheck test duplication build; do
   if bun run "$gate" >&2; then
     result="✅ pass"
   else

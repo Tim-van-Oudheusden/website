@@ -45,9 +45,9 @@ has to live in two files that cannot import each other, add a row to
 
 `.github/workflows/quality-report.yml` runs `scripts/quality-report.sh` on every
 push to `main`, weekly (Monday 06:17 UTC), and on demand (`workflow_dispatch`).
-The report lists pass/fail for `lint`, `typecheck`, `test`, and `build`, plus
-the overall function and line coverage for `back-end`, `shared`, and
-`front-end`. It is published as the run's job summary and as the
+The report lists pass/fail for `lint`, `typecheck`, `test`, `duplication`, and
+`build`, plus the overall function and line coverage for `back-end`, `shared`,
+and `front-end`. It is published as the run's job summary and as the
 `quality-report` artifact. Every gate runs even if an earlier one fails, and the
 job fails if any gate or coverage run failed. The coverage floors are still
 enforced only by `coverage-gate.yml`.

@@ -96,6 +96,7 @@ describe("scripts/quality-report.sh", () => {
         "| `bun run lint` | ✅ pass |",
         "| `bun run typecheck` | ✅ pass |",
         "| `bun run test` | ✅ pass |",
+        "| `bun run duplication` | ✅ pass |",
         "| `bun run build` | ✅ pass |",
         "",
         "## Unit-test coverage",
