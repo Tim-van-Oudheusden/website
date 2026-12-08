@@ -307,6 +307,20 @@ describe("deploy/systemd/website-update.sh", () => {
     expect(calls.filter((call) => call.startsWith("curl ") && call.endsWith(BACK_HEALTH))).toHaveLength(0);
   });
 
+  // Why (#1414): curl -f prints a 503 without its URL, so the journal must name the endpoint
+  // that gave up, or an operator cannot tell which container to look at after a rollback.
+  test("names the /health endpoint that failed in the journal", () => {
+    setLocal(`${FRONT}:latest`, "sha256:front-a");
+    setLocal(`${BACK}:latest`, "sha256:back-a");
+    setRegistry(`${FRONT}:latest`, "sha256:front-a");
+    setRegistry(`${BACK}:latest`, "sha256:back-b");
+
+    const { stderr } = runScript([FRONT_HEALTH]);
+
+    expect(stderr).toContain(`health check failed: ${BACK_HEALTH}`);
+    expect(stderr).not.toContain(`health check failed: ${FRONT_HEALTH}`);
+  });
+
   test("rolls back when a /health accepts the connection but never answers, instead of waiting on it", () => {
     setLocal(`${FRONT}:latest`, "sha256:front-a");
     setLocal(`${BACK}:latest`, "sha256:back-a");

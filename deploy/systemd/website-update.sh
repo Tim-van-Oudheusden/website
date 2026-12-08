@@ -68,6 +68,9 @@ wait_healthy() {
     fi
     sleep 2
   done
+  # curl -f prints a 503 without its URL; name the endpoint so the journal says
+  # which container failed (#1414).
+  echo "health check failed: $url did not answer OK in 10 polls" >&2
   return 1
 }
 
