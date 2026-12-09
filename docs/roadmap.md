@@ -7,11 +7,12 @@ and come last. Dated plans for single features stay in `docs/superpowers/plans/`
 Update this file when an item ships or the direction changes. Each item names the evidence it rests on,
 so a reader can check whether it still holds.
 
-## Where things stand (November 2026)
+## Where things stand (December 2026)
 
-- **Writing has started again.** Two articles came out after a nine-month gap:
+- **Writing started again, then paused.** Two articles came out after a nine-month gap:
   `content/Letting AI agents work in my repository.md` (2026-11-17) and
-  `content/The signed build pipeline behind my own OS.md` (2026-11-18). The one before them was
+  `content/The signed build pipeline behind my own OS.md` (2026-11-18). None has come out since, so
+  the near-term list below is where the next one comes from. The one before them was
   `content/Introduction.md` (2026-02-08), and the other four are from 2025. The projects keep shipping,
   each on its own schedule. Their current versions are on their release pages, so this file does not
   repeat them: [Dailies](https://github.com/Tim-van-Oudheusden/Dailies/releases/latest),
@@ -19,10 +20,16 @@ so a reader can check whether it still holds.
   [Pindu launcher](https://github.com/Tim-van-Oudheusden/pindu-launcher/releases/latest). Dailies also
   installs from FlatPark, which picks up each release by itself. Each Pindu launcher release has Flatpak
   bundles and Fedora, Debian and Ubuntu packages. The Pindu launcher page went up on 2026-11-05, and
-  the Pindu OS page on 2026-11-16, as the new featured project.
+  the Pindu OS page on 2026-11-16, as the new featured project. Pindu launcher has been in a 0.7.0
+  release-candidate cycle since 2026-11-23. The nightly release check below reads `releases/latest`,
+  which skips pre-releases, so the Pindu launcher page is due an update when 0.7.0 is final, not for
+  each release candidate.
 - **The site itself is mature.** It has RSS with projects in the feed, link previews, an updated date
-  in the feed, sitemap and JSON-LD, the Agentic tab, and coverage and mutation gates. Most recent
-  changes to `main` are tests and CI, not anything a reader sees.
+  in the feed, sitemap and JSON-LD, the Agentic tab, and coverage and mutation gates. The last change
+  a reader sees was a home page and motion pass on 2026-11-26 (#1349 to #1362): one heading system
+  and content edge, a lighter floating nav, easing tokens, reduced motion in menus, and a colour
+  scheme per theme. Since then, changes to `main` are mostly tests, CI and docs, with small reader
+  fixes and page updates such as the article contents list (#1402) and Dailies v0.3.4 (#1400).
 - **There is a reader signal.** The back-end counts article and project views per slug and day without
   cookies or visitor data ([`deploy.md`](deploy.md#content-view-counts)). Those counts are the
   signal for deciding what to write next. No other analytics are planned.
