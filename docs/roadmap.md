@@ -20,10 +20,10 @@ so a reader can check whether it still holds.
   [Pindu launcher](https://github.com/Tim-van-Oudheusden/pindu-launcher/releases/latest). Dailies also
   installs from FlatPark, which picks up each release by itself. Each Pindu launcher release has Flatpak
   bundles and Fedora, Debian and Ubuntu packages. The Pindu launcher page went up on 2026-11-05, and
-  the Pindu OS page on 2026-11-16, as the new featured project. Pindu launcher has been in a 0.7.0
-  release-candidate cycle since 2026-11-23. The nightly release check below reads `releases/latest`,
-  which skips pre-releases, so the Pindu launcher page is due an update when 0.7.0 is final, not for
-  each release candidate.
+  the Pindu OS page on 2026-11-16, as the new featured project. Pindu launcher 0.7.0 came out on
+  2026-12-10, after five release candidates from 2026-11-23. The nightly release check below reads
+  `releases/latest`, which skips pre-releases, so a project page follows final releases only, not
+  release candidates.
 - **The site itself is mature.** It has RSS with projects in the feed, link previews, an updated date
   in the feed, sitemap and JSON-LD, the Agentic tab, and coverage and mutation gates. The last change
   a reader sees was a home page and motion pass on 2026-11-26 (#1349 to #1362): one heading system
@@ -47,7 +47,7 @@ first-person article by Tim, written in Obsidian as described in
 | A launcher for keyboard phones | `content/Minimal Android Launcher.md`, and MinimalUI's `docs/usage.md` and `DEVICES.md`. Asking owners of each phone to report how it went is a story in itself. |
 | Self-hosting this site with rootless Podman and a Cloudflare Tunnel | [`deploy.md`](deploy.md) and the architecture diagram in the README. This follows on from the existing container-OS article. |
 | What mutation testing caught that coverage did not | The `stryker/` configs here, and the mutant tables and PIT baseline in the Dailies and MinimalUI repositories |
-| One library for every PC game on Linux | `content/Pindu launcher.md`, and the Pindu launcher repository's README and release notes. Reading Steam, Heroic, Lutris, Bottles and Faugus into one library, and shipping the same app as a Flatpak and as native packages for three distros, are the parts a project page cannot fit. |
+| One library for every PC game on Linux | `content/Pindu launcher.md`, and the Pindu launcher repository's README and release notes. Reading Steam, Heroic, Lutris, Bottles and Faugus into one library, and shipping the same app as a Flatpak and as native packages for three distros, are the parts a project page cannot fit. The 0.7.0 release notes add two more: Get Games, which finds and installs games from Flathub with a controller, and external importers, sandboxed helpers that read a launcher's games (Bottles is now read by one with no network). |
 
 Two articles have shipped since this list was written. `The signed build pipeline behind my own OS`
 (2026-11-18) is the Pindu OS article. `Letting AI agents work in my repository` (2026-11-17) tells the agent
