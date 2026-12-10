@@ -86,7 +86,7 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Run Claude Code
         # Third-party action pinned to a commit SHA (v1.0.240).
-        uses: anthropics/claude-code-action@c2f4d169232dd04172a8377e871179233cbe44bd
+        uses: anthropics/claude-code-action@ed670b4cf9de2a5a570d130d2f6197b9e543cd64
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           label_trigger: ai-fix-requested
